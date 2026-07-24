@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="Swag Labs Mobile Suite">
+
+    <test name="Pruebas Mobile">
+        <classes>
+            <class name="tests.LoginTest"/>
+            <class name="tests.ProductsTest"/>
+            <class name="tests.OrderPriceTest"/>
+            <class name="tests.PurchaseFlowTest"/>
+        </classes>
+    </test>
+
+</suite>

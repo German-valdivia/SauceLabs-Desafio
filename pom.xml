@@ -8,16 +8,19 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.automation</groupId>
-    <artifactId>appium-mobile-archetype</artifactId>
+    <artifactId>swag-labs-appium</artifactId>
     <version>1.0-SNAPSHOT</version>
+
+    <name>Swag Labs Appium Automation</name>
 
     <properties>
         <maven.compiler.release>17</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <appium.version>9.2.2</appium.version>
-        <selenium.version>4.19.1</selenium.version>
+        <appium.version>9.4.0</appium.version>
+        <selenium.version>4.26.0</selenium.version>
         <testng.version>7.10.2</testng.version>
+
         <extentreports.version>5.1.1</extentreports.version>
         <commonsio.version>2.16.1</commonsio.version>
         <slf4j.version>2.0.13</slf4j.version>
@@ -25,13 +28,13 @@
 
     <dependencies>
 
-        <!-- Appium -->
+        <!-- Appium  -->
         <dependency>
             <groupId>io.appium</groupId>
             <artifactId>java-client</artifactId>
             <version>${appium.version}</version>
 
-            <!-- Evita que Appium descargue una versión incompatible de Selenium -->
+            <!-- Selenium se controla manualmente para evitar incompatibilidades -->
             <exclusions>
                 <exclusion>
                     <groupId>org.seleniumhq.selenium</groupId>
@@ -50,7 +53,7 @@
             </exclusions>
         </dependency>
 
-        <!-- Selenium fijado en versión compatible con Appium 9.2.2 -->
+        <!-- Selenium compatible con Appium Java Client 9.4.0 -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-api</artifactId>
@@ -70,14 +73,14 @@
         </dependency>
 
         <!-- TestNG -->
+        <!-- Sin scope test porque BaseTest estará en src/main/java -->
         <dependency>
             <groupId>org.testng</groupId>
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
-            <scope>test</scope>
         </dependency>
 
-        <!-- Reportes -->
+        <!-- Reportes HTML -->
         <dependency>
             <groupId>com.aventstack</groupId>
             <artifactId>extentreports</artifactId>
@@ -91,7 +94,7 @@
             <version>${commonsio.version}</version>
         </dependency>
 
-        <!-- Logs -->
+        <!-- Logs sencillos en consola -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-simple</artifactId>
@@ -109,22 +112,22 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
+
                 <configuration>
                     <release>17</release>
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
 
-            <!-- Ejecución de TestNG -->
+            <!-- Ejecución de pruebas con TestNG -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
+
                 <configuration>
                     <suiteXmlFiles>
-                        <suiteXmlFile>
-                            src/test/resources/testng.xml
-                        </suiteXmlFile>
+                        <suiteXmlFile>testng.xml</suiteXmlFile>
                     </suiteXmlFiles>
                 </configuration>
             </plugin>
